@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corruption Whistleblower Reporting System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Corruption Whistleblower Reporting System</h1>
+  </header>
+
+  <nav>
+    <button onclick="showSection('home')">Home</button>
+    <button onclick="showSection('report')">File Report</button>
+    <button onclick="showSection('admin')">Admin Panel</button>
+  </nav>
+
+  <!-- Home Section -->
+  <section id="home" class="active">
+    <h2>Welcome</h2>
+    <p>This system allows citizens to report corruption cases securely and anonymously.</p>
+    <ul>
+      <li>Your identity remains confidential.</li>
+      <li>Reports are stored locally (demo version).</li>
+      <li>Only admin can view and manage reports.</li>
+    </ul>
+  </section>
+
+  <!-- Report Section -->
+  <section id="report">
+    <h2>Submit a Corruption Report</h2>
+    <form id="reportForm">
+      <label>Your Name (Optional):</label>
+      <input type="text" id="name" placeholder="Leave blank for anonymous">
+
+      <label>Your Email (Optional):</label>
+      <input type="email" id="email" placeholder="example@mail.com">
+
+      <label>Title of Complaint:</label>
+      <input type="text" id="title" required>
+
+      <label>Details of Complaint:</label>
+      <textarea id="details" rows="4" required></textarea>
+
+      <label>Location:</label>
+      <input type="text" id="location" placeholder="City or Area">
+
+      <label>Date of Incident:</label>
+      <input type="date" id="date">
+
+      <label>Upload Proof (Optional):</label>
+      <input type="file" id="proof" accept="image/*,application/pdf">
+
+      <button type="submit" class="submit-btn">Submit Report</button>
+    </form>
+    <p id="msg"></p>
+  </section>
+
+  <!-- Admin Section -->
+  <section id="admin">
+    <h2>Admin Panel</h2>
+    <input type="password" id="adminPass" placeholder="Enter Admin Password">
+    <button class="submit-btn" onclick="loginAdmin()">Login</button>
+    <div id="adminContent" style="display:none;">
+      <h3>Submitted Reports</h3>
+      <div id="reportList"></div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
